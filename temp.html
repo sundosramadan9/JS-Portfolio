@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Temperature Guard Project</title>
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; padding-top: 50px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 15px; width: 400px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .result-area { background: white; color: #1e293b; margin-top: 20px; padding: 15px; border-radius: 10px; display: none; text-align: left; }
+        button { background: #f59e0b; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+        .back { display: block; margin-top: 20px; color: #94a3b8; text-decoration: none; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>🌡️ Temperature Guard</h2>
+        <p>This project uses Arithmetic & Logic Operators.</p>
+        
+        <button onclick="runWeatherLogic()">Check Temperature</button>
+
+        <div id="display" class="result-area"></div>
+
+        <a href="index.html" class="back">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        function runWeatherLogic() {
+            const out = document.getElementById("display");
+            
+            // 1. Inputs & Casting
+            let input = prompt("Enter Celsius degrees:");
+            let c = Number(input); 
+
+            // 2. Guard Clause (Comparison)
+            if (isNaN(c)) {
+                alert("Invalid input! Please enter a number.");
+                return;
+            }
+
+            // 3. Math (Arithmetic Operators)
+            let f = (c * 9/5) + 32;
+
+            // 4. Pure JS Logic (If/Else + Logical Operators)
+            let message = "";
+            let color = "";
+
+            if (c > 30) {
+                message = "Stay hydrated! It's hot outside ☀️";
+                color = "#e67e22";
+            } else if (c >= 15 && c <= 30) { // Logical AND operator
+                message = "Enjoy the beautiful weather! ☁️";
+                color = "#27ae60";
+            } else {
+                message = "Watch out, it's getting cold! ❄️";
+                color = "#2980b9";
+            }
+
+            // 5. Output with Template Literals
+            out.style.display = "block";
+            out.style.borderLeft = `5px solid ${color}`;
+            out.innerHTML = `
+                <p><b>Celsius:</b> ${c}°C</p>
+                <p><b>Fahrenheit:</b> ${f.toFixed(1)}°F</p>
+                <p style="color: ${color}"><b>Result:</b> ${message}</p>
+            `;
+
+            // 6. Type Verification in Console
+            console.log("Input Type:", typeof input);
+            console.log("Converted Type:", typeof c);
+        }
+    </script>
+</body>
+</html>

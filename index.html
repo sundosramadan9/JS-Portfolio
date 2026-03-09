@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> JS Projects Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .dashboard { text-align: center; background: #1e293b; padding: 40px; border-radius: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); width: 90%; max-width: 600px; }
+        h1 { margin-bottom: 30px; font-size: 2rem; color: #38bdf8; }
+        .btn-group { display: flex; flex-direction: column; gap: 15px; }
+        
+        .project-btn { 
+            padding: 20px; border: none; border-radius: 15px; font-size: 1.1rem; font-weight: bold; 
+            cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
+            color: white; text-decoration: none;
+        }
+        /* ألوان مختلفة لكل مشروع لتمييزه */
+        .btn-1 { background: #6366f1; } /* Identity */
+        .btn-2 { background: #f59e0b; } /* Temp Guard */
+        .btn-3 { background: #10b981; } /* Smart Receipt */
+        
+        .project-btn:hover { transform: scale(1.05); filter: brightness(1.2); }
+        
+        #display-area { margin-top: 30px; display: none; background: white; color: #1e293b; padding: 20px; border-radius: 20px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1> JS Portfolio 🚀</h1>
+        <p>Choose a project to run logic:</p>
+        
+<div class="btn-group">
+    <a href="identity.html" class="project-btn btn-1">👤 User Identity Project</a>
+    
+    <a href="temp.html" class="project-btn btn-2">🌡️ Temperature Guard</a>
+    
+    <a href="receipt.html" class="project-btn btn-3">🧾 SmartReceipt Pro</a>
+</div>
+
+        <div id="display-area"></div>
+    </div>
+
+    <script>
+        function runProject(num) {
+            const area = document.getElementById("display-area");
+            area.style.display = "block";
+            
+            // استخدام Logic Switch لتحديد أي مشروع سيظهر
+            if (num === 1) {
+                let name = prompt("What is your name?");
+                let age = prompt("How old are you?");
+                area.innerHTML = `<h3>Project 1: Identity</h3><p>Welcome <b>${name}</b>! You are ${age} years old.</p><small>Check Console for Type Check!</small>`;
+                console.log("Type of Name:", typeof name);
+            } 
+            else if (num === 2) {
+                let c = prompt("Enter Celsius:");
+                let f = (Number(c) * 9/5) + 32;
+                let msg = Number(c) > 30 ? "It's Hot! 🔥" : "It's Cool! ❄️";
+                area.innerHTML = `<h3>Project 2: Temp</h3><p>${c}°C is equal to <b>${f.toFixed(1)}°F</b></p><p>Status: ${msg}</p>`;
+            } 
+            else if (num === 3) {
+                // توجيه المستخدم لملف المشروع الثالث الذي رفعتيه
+                area.innerHTML = `<h3>Project 3: SmartReceipt</h3><p>This project is advanced. Click below to open the full calculator:</p>
+                <a href="index.html" style="color: #6366f1; font-weight: bold;">👉 Open SmartReceipt Pro Page</a>`;
+            }
+        }
+    </script>
+</body>
+</html>

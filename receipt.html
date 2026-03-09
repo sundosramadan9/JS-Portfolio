@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartReceipt Pro | Logic Project</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; padding: 40px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 20px; width: 100%; max-width: 450px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); text-align: center; }
+        h2 { color: #10b981; }
+        .btn-main { background: #10b981; color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1.1rem; }
+        .receipt-output { background: #f8fafc; color: #1e293b; margin-top: 25px; padding: 20px; border-radius: 15px; text-align: left; font-family: monospace; display: none; border-top: 5px dashed #10b981; }
+        .back-link { display: block; margin-top: 20px; color: #94a3b8; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>🧾 SmartReceipt Pro</h2>
+        <p>Advanced JavaScript Calculation & Logic</p>
+        
+        <button class="btn-main" onclick="calculateBill()">Generate New Invoice</button>
+
+        <div id="receiptBox" class="receipt-output"></div>
+
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        function calculateBill() {
+            const out = document.getElementById("receiptBox");
+
+            // 1. جمع البيانات (Inputs)
+            let rawAmount = prompt("Enter Bill Amount ($):");
+            let discountCode = prompt("Enter Promo Code (VIP / STUDENT / NONE):").toUpperCase();
+            
+            // 2. التحويل والمعالجة الأولية
+            let amount = Number(rawAmount);
+
+            // 3. حارس الأرقام (Guard Clause)
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid positive number!");
+                return;
+            }
+
+            // 4. الحسابات الأساسية (Arithmetic Operators)
+            let tax = amount * 0.16; // 16% Tax
+            let tip = amount * 0.05; // 5% Tip
+            let subtotal = amount + tax + tip;
+
+            // 5. المنطق المعقد (Complex Logic - Logical Operators)
+            let discount = 0;
+            // خصم 10% إذا كان VIP والمبلغ فوق الـ 100، أو خصم ثابت للطلاب
+            if (discountCode === "VIP" && subtotal > 100) {
+                discount = subtotal * 0.10;
+            } else if (discountCode === "STUDENT") {
+                discount = 5.00; 
+            }
+
+            let finalTotal = subtotal - discount;
+
+            // 6. العرض النهائي (Template Literals)
+            out.style.display = "block";
+            out.innerHTML = `
+                <strong>*** OFFICIAL RECEIPT ***</strong><br>
+                ----------------------------<br>
+                Base Amount:  $${amount.toFixed(2)}<br>
+                Tax (16%):    $${tax.toFixed(2)}<br>
+                Tip (5%):     $${tip.toFixed(2)}<br>
+                <span style="color: #64748b">Subtotal:    $${subtotal.toFixed(2)}</span><br>
+                ----------------------------<br>
+                Discount:    -$${discount.toFixed(2)}<br>
+                <strong>TOTAL:       $${finalTotal.toFixed(2)}</strong><br>
+                ----------------------------<br>
+                <small>Logic: IF/ELSE + Logical AND</small>
+            `;
+
+            // 7. التأكد من الأنواع (Debugging)
+            console.log("Invoice Generated for:", amount, "with code:", discountCode);
+        }
+    </script>
+</body>
+</html>
